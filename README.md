@@ -1,12 +1,32 @@
 # Bank-Spring-Boot 🏦💵💰
 
+## Run locally
+
+Install JDK 17 and open a terminal in the project directory. The first run needs internet access to download Maven and the dependencies.
+
+**Windows PowerShell**
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+**macOS or Linux**
+
+```sh
+./mvnw spring-boot:run
+```
+
+Open [the registration page](http://localhost:4444/register) to create an account. The app creates its H2 database in the project's `data/` directory and reuses it on restart. Each checkout starts with an empty database. Press Ctrl+C to stop the app.
+
+To use an existing MySQL database, set `SPRING_DATASOURCE_URL` to its JDBC URL and set `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` before starting the app.
+
 🚀 Exciting Project - "BANK"! 🎉
 
 I am thrilled to announce the completion of my latest project - BANK! 🌟
 
 🎯 Project Details :
 
-This Spring Boot application is designed for a banking system where users can register, log in, and manage their accounts. It features user authentication, account management, and transaction handling. The application uses a MySQL database to store user data and transaction history, and Thymeleaf for rendering the web interface.
+This Spring Boot application is designed for a banking system where users can register, log in, and manage their accounts. It features user authentication, account management, and transaction handling. The application uses an embedded H2 database to store user data and transaction history, and Thymeleaf for rendering the web interface.
 
 💡 Key Features :
 
@@ -31,15 +51,15 @@ This Spring Boot application is designed for a banking system where users can re
 
  **Spring Boot :** For the core application framework and managing application configurations.<br>
  **Spring Security :** To handle user authentication and authorization.<br>
- **Spring Data JPA :** To interact with the MySQL database and manage entities.<br>
+ **Spring Data JPA :** To interact with the database and manage entities.<br>
  **Thymeleaf :** For rendering dynamic web pages and creating the user interface.<br>
- **MySQL :** As the relational database to store user information and transaction data.
+ **H2 :** As the relational database to store user information and transaction data.
 
 🧐 Components :
 
  **Controllers :** Handle HTTP requests and responses for user actions (e.g., registration, login, transactions).<br>
  **Services :** Contain business logic related to user operations and transactions.<br>
- **Repositories :** Interface with the MySQL database to perform CRUD operations on user and transaction data.<br>
+ **Repositories :** Interface with the database to perform CRUD operations on user and transaction data.<br>
  **Models :** Define the structure of the data entities (User and Transaction).<br>
  **Configuration :** Set up Spring Security for authentication and authorization.
 
