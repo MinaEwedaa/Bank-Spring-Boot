@@ -1,0 +1,126 @@
+﻿"Issue Id","Summary","Test Type","Description","Action","Data","Expected Result"
+"1","TC-001 Register a new account","Manual","REQ-01 / AC-01A / EP
+Jira coverage targets: BSBT-1
+Setup: Fresh database. qa_alex is available.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-001-A | qa_alex, BankTest#1 ? Create account, open /login | Balance 0.00","Open /register and enter qa_alex and BankTest#1.","TC-001-A | qa_alex, BankTest#1 ? Create account, open /login | Balance 0.00","The form accepts both fields."
+"1","","","","Submit once and record the destination.","","The browser reaches /login."
+"1","","","","Sign in and inspect the dashboard.","","One account is accessible as qa_alex with an assigned ID and balance 0.00. Record the ID."
+"2","TC-002 Reject a duplicate username","Manual","REQ-01 / AC-01B / EP
+Jira coverage targets: BSBT-1
+Setup: Register qa_alex with BankTest#1. Record its ID and balance, then log out.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-002-A | qa_alex, BankTest#2 ? Reject duplicate | Original ID and balance retained","Open /register. Enter qa_alex with BankTest#2 and submit.","TC-002-A | qa_alex, BankTest#2 ? Reject duplicate | Original ID and balance retained","Registration shows an error and creates no second account."
+"2","","","","Sign in with the original credentials.","","The same account ID and balance appear."
+"2","","","","Log out and try the second password.","","Login fails. The duplicate attempt did not replace the original credentials."
+"3","TC-003 Authenticate a registered user","Manual","REQ-02 / AC-02A, AC-02B / EP
+Jira coverage targets: BSBT-2
+Setup: Register qa_alex. Start each variation signed out.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-003-A | qa_alex, BankTest#1 ? Open dashboard | Authenticated
+TC-003-B | qa_alex, BankTest#2 ? Show login error | Signed out","Open /login and enter qa_alex with the listed password.","TC-003-A | qa_alex, BankTest#1 ? Open dashboard | Authenticated
+TC-003-B | qa_alex, BankTest#2 ? Show login error | Signed out","The login form is ready to submit."
+"3","","","","Submit and record the page and message.","","The correct password opens the dashboard. A wrong password shows a login error."
+"3","","","","Request /dashboard in the same browser.","","Only the successful session displays account details."
+"4","TC-004 Show only the owner’s activity","Manual","REQ-03 / AC-03A, AC-03B / EP
+Jira coverage targets: BSBT-3
+Setup: Register qa_alex and qa_sam. Deposit 300 then 200 for Alex and 75 for Sam. Record Sam’s transaction ID separately.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-004-A | Alex 300 + 200, Sam 75 ? Alex 500.00 | Only Alex’s two rows","Sign in as qa_alex and open /dashboard.","TC-004-A | Alex 300 + 200, Sam 75 ? Alex 500.00 | Only Alex’s two rows","Username qa_alex, the assigned account ID and 500.00 appear."
+"4","","","","Open /transactions and count rows.","","Exactly two deposits appear, for 300.00 and 200.00."
+"4","","","","Inspect all fields and compare with Sam’s ID.","","Both rows have distinct IDs, type, amount and timestamp. Sam’s 75.00 record is absent."
+"5","TC-005 Credit a positive deposit","Manual","REQ-04 / AC-04A / EP + BVA
+Jira coverage targets: BSBT-4
+Setup: Sign in as qa_alex after a single 500.00 setup deposit.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-005-A | 100.00 ? Accept → 600.00 | 1 Deposit of 100.00
+TC-005-B | 1.00 ? Accept → 501.00 | 1 Deposit of 1.00","Record the balance and history IDs before this variation.","TC-005-A | 100.00 ? Accept → 600.00 | 1 Deposit of 100.00
+TC-005-B | 1.00 ? Accept → 501.00 | 1 Deposit of 1.00","Alex has 500.00. Baseline history is recorded."
+"5","","","","On Alex’s dashboard choose Deposit. Enter the listed amount and submit once.","","The application accepts or rejects the request as specified for this variation."
+"5","","","","Reload the dashboard and compare balances.","","Each balance matches the expected closing value in the data table."
+"5","","","","Open transaction history and compare IDs and amounts.","","Only the listed new entries appear. Rejection leaves all previous records intact."
+"6","TC-006 Reject nonpositive deposits","Manual","REQ-04 / AC-04B, AC-04C / EP + BVA
+Jira coverage targets: BSBT-4
+Setup: Sign in as qa_alex after a single 500.00 setup deposit.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-006-A | 0.00 ? Reject → 500.00 | No new rows
+TC-006-B | -1.00 ? Reject → 500.00 | No new rows
+TC-006-C | -100.00 ? Reject → 500.00 | No new rows","Record the balance and history IDs before this variation.","TC-006-A | 0.00 ? Reject → 500.00 | No new rows
+TC-006-B | -1.00 ? Reject → 500.00 | No new rows
+TC-006-C | -100.00 ? Reject → 500.00 | No new rows","Alex has 500.00. Baseline history is recorded."
+"6","","","","On Alex’s dashboard choose Deposit. Enter the listed amount and submit once.","","The application accepts or rejects the request as specified for this variation."
+"6","","","","Reload the dashboard and compare balances.","","Each balance matches the expected closing value in the data table."
+"6","","","","Open transaction history and compare IDs and amounts.","","Only the listed new entries appear. Rejection leaves all previous records intact."
+"7","TC-007 Check withdrawal limits","Manual","REQ-05 / AC-05A, AC-05B, AC-05C / EP + BVA
+Jira coverage targets: BSBT-5
+Setup: Sign in as qa_alex after a single 500.00 setup deposit.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-007-A | 100.00 ? Accept → 400.00 | 1 Withdraw of 100.00
+TC-007-B | -100.00 ? Reject → 500.00 | No new rows
+TC-007-C | -1.00 ? Reject → 500.00 | No new rows
+TC-007-D | 0.00 ? Reject → 500.00 | No new rows
+TC-007-E | 1.00 ? Accept → 499.00 | 1 Withdraw of 1.00
+TC-007-F | 499.00 ? Accept → 1.00 | 1 Withdraw of 499.00
+TC-007-G | 500.00 ? Accept → 0.00 | 1 Withdraw of 500.00
+TC-007-H | 501.00 ? Reject → 500.00 | No new rows
+TC-007-I | 600.00 ? Reject → 500.00 | No new rows","Record the balance and history IDs before this variation.","TC-007-A | 100.00 ? Accept → 400.00 | 1 Withdraw of 100.00
+TC-007-B | -100.00 ? Reject → 500.00 | No new rows
+TC-007-C | -1.00 ? Reject → 500.00 | No new rows
+TC-007-D | 0.00 ? Reject → 500.00 | No new rows
+TC-007-E | 1.00 ? Accept → 499.00 | 1 Withdraw of 1.00
+TC-007-F | 499.00 ? Accept → 1.00 | 1 Withdraw of 499.00
+TC-007-G | 500.00 ? Accept → 0.00 | 1 Withdraw of 500.00
+TC-007-H | 501.00 ? Reject → 500.00 | No new rows
+TC-007-I | 600.00 ? Reject → 500.00 | No new rows","Alex has 500.00. Baseline history is recorded."
+"7","","","","On Alex’s dashboard choose Withdraw. Enter the listed amount and submit once.","","The application accepts or rejects the request as specified for this variation."
+"7","","","","Reload the dashboard and compare balances.","","Each balance matches the expected closing value in the data table."
+"7","","","","Open transaction history and compare IDs and amounts.","","Only the listed new entries appear. Rejection leaves all previous records intact."
+"8","TC-008 Transfer funds between accounts","Manual","REQ-06 / AC-06A / EP + BVA
+Jira coverage targets: BSBT-6
+Setup: Prepare qa_alex at 500.00 and qa_sam at 200.00 in separate browser profiles. Leave missing_user unregistered.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-008-A | qa_sam, 100.00 ? Accept → 400.00 / 300.00 | 1 out and 1 in, 100.00 each
+TC-008-B | qa_sam, 1.00 ? Accept → 499.00 / 201.00 | 1 out and 1 in, 1.00 each
+TC-008-C | qa_sam, 499.00 ? Accept → 1.00 / 699.00 | 1 out and 1 in, 499.00 each
+TC-008-D | qa_sam, 500.00 ? Accept → 0.00 / 700.00 | 1 out and 1 in, 500.00 each","Record both accounts’ balances and history IDs before this variation.","TC-008-A | qa_sam, 100.00 ? Accept → 400.00 / 300.00 | 1 out and 1 in, 100.00 each
+TC-008-B | qa_sam, 1.00 ? Accept → 499.00 / 201.00 | 1 out and 1 in, 1.00 each
+TC-008-C | qa_sam, 499.00 ? Accept → 1.00 / 699.00 | 1 out and 1 in, 499.00 each
+TC-008-D | qa_sam, 500.00 ? Accept → 0.00 / 700.00 | 1 out and 1 in, 500.00 each","Alex has 500.00. Sam has 200.00. Baseline history is recorded."
+"8","","","","On Alex’s dashboard choose Transfer Money. Enter the listed amount and recipient and submit once.","","The application accepts or rejects the request as specified for this variation."
+"8","","","","Reload the dashboard in both profiles and compare balances.","","Each balance matches the expected closing value in the data table."
+"8","","","","Open transaction history for both users and compare IDs and amounts.","","Only the listed new entries appear. Rejection leaves all previous records intact."
+"9","TC-009 Reject invalid transfers","Manual","REQ-06 / AC-06B, AC-06C, AC-06D / EP + BVA
+Jira coverage targets: BSBT-6
+Setup: Prepare qa_alex at 500.00 and qa_sam at 200.00 in separate browser profiles. Leave missing_user unregistered.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-009-A | qa_sam, -100.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-B | qa_sam, -1.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-C | qa_sam, 0.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-D | qa_sam, 501.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-E | qa_sam, 600.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-F | missing_user, 100.00 ? Reject → 500.00 / 200.00 | No new rows","Record both accounts’ balances and history IDs before this variation.","TC-009-A | qa_sam, -100.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-B | qa_sam, -1.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-C | qa_sam, 0.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-D | qa_sam, 501.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-E | qa_sam, 600.00 ? Reject → 500.00 / 200.00 | No new rows
+TC-009-F | missing_user, 100.00 ? Reject → 500.00 / 200.00 | No new rows","Alex has 500.00. Sam has 200.00. Baseline history is recorded."
+"9","","","","On Alex’s dashboard choose Transfer Money. Enter the listed amount and recipient and submit once.","","The application accepts or rejects the request as specified for this variation."
+"9","","","","Reload the dashboard in both profiles and compare balances.","","Each balance matches the expected closing value in the data table."
+"9","","","","Open transaction history for both users and compare IDs and amounts.","","Only the listed new entries appear. Rejection leaves all previous records intact."
+"10","TC-010 End a session and protect the dashboard","Manual","REQ-02, REQ-07 / AC-07A, AC-07B, AC-02C / EP
+Jira coverage targets: BSBT-2, BSBT-7
+Setup: Register qa_alex and start with a fresh browser session.
+Use the test fixture password BankTest#1 for existing users. Run each variation independently. Capture the observed outcome, then sign out and restore the original fixture. Transfer balances are Alex / Sam. For missing_user, Sam is an unrelated control.
+
+TC-010-A | Signed out → in → out ? Login required after logout | Dashboard access denied","Request /dashboard while signed out.","TC-010-A | Signed out → in → out ? Login required after logout | Dashboard access denied","The login page appears without account data."
+"10","","","","Sign in as qa_alex and select Logout.","","The dashboard opens before logout. Logout returns the browser to the login page."
+"10","","","","Enter /dashboard again in the same browser and reload.","","Login is required. No protected content appears."
