@@ -1,0 +1,30 @@
+Key,Type,Status,Sprint,Priority,Automated verification
+BSBT-1,Story,To Do,BSBT Sprint 1,Medium,
+BSBT-2,Story,To Do,BSBT Sprint 1,Medium,
+BSBT-3,Story,To Do,BSBT Sprint 1,Medium,
+BSBT-4,Story,In Progress,BSBT Sprint 1,Medium,
+BSBT-5,Story,To Do,BSBT Sprint 1,Medium,
+BSBT-6,Story,To Do,BSBT Sprint 1,Medium,
+BSBT-7,Story,To Do,BSBT Sprint 1,Medium,
+BSBT-8,Story,To Do,BSBT Sprint 1,Medium,
+BSBT-9,Task,To Do,BSBT Sprint 1,Medium,
+BSBT-10,Task,To Do,BSBT Sprint 1,Medium,
+BSBT-11,Task,To Do,BSBT Sprint 1,Medium,
+BSBT-12,Task,To Do,BSBT Sprint 1,Medium,
+BSBT-13,Task,Done,BSBT Sprint 1,Medium,
+BSBT-14,Task,To Do,BSBT Sprint 1,Medium,
+BSBT-15,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-16,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-17,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-18,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-19,Test,In Progress,BSBT Sprint 1,Medium,
+BSBT-20,Test,In Progress,BSBT Sprint 1,Medium,
+BSBT-21,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-22,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-23,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-24,Test,To Do,BSBT Sprint 1,Medium,
+BSBT-25,Test Execution,Done,BSBT Sprint 1,High,
+BSBT-26,Bug,In Progress,BSBT Sprint 1,High,Recorded
+BSBT-27,Bug,In Progress,BSBT Sprint 1,Highest,Recorded
+BSBT-28,Bug,To Do,BSBT Sprint 1,Highest,Recorded
+BSBT-29,Bug,To Do,,Medium,Recorded

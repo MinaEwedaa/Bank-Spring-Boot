@@ -1,0 +1,4 @@
+Input,HTTP,Redirect,Expected rows,Observed H2 rows,Verdict
+Blank username,302,login,0,1,Fail
+Blank password,302,login,0,1,Fail
+Valid control,302,login,1,1,Pass

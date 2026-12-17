@@ -1,0 +1,7 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Bank-App,com.example.demo.service,AccountService,55,172,2,6,8,35,6,9,5,6
+Bank-App,com.example.demo.controller,BankController,138,0,0,0,38,0,9,0,9,0
+Bank-App,com.example.demo.model,Account,31,32,0,0,12,15,5,9,5,9
+Bank-App,com.example.demo.model,Transaction,29,24,0,0,14,9,8,4,8,4
+Bank-App,com.example.demo.config,SecurityConfig,87,0,0,0,14,0,10,0,10,0
+Bank-App,com.example.demo,BankAppApplication,8,0,0,0,3,0,2,0,2,0

@@ -1,0 +1,25 @@
+-------------------------------------------------------------------------------
+Test set: com.example.demo.service.AccountServiceTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.259 s <<< FAILURE! -- in com.example.demo.service.AccountServiceTest
+com.example.demo.service.AccountServiceTest.withdrawNegativeOrZeroAmount_isRejectedWithoutBalanceOrHistoryChange -- Time elapsed: 0.025 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Withdrawal amount -100.00 should be rejected ==> Expected java.lang.RuntimeException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at com.example.demo.service.AccountServiceTest.withdrawNegativeOrZeroAmount_isRejectedWithoutBalanceOrHistoryChange(AccountServiceTest.java:174)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+com.example.demo.service.AccountServiceTest.depositNegativeOrZeroAmount_isRejectedWithoutBalanceOrHistoryChange -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Deposit amount -100.00 should be rejected ==> Expected java.lang.RuntimeException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at com.example.demo.service.AccountServiceTest.depositNegativeOrZeroAmount_isRejectedWithoutBalanceOrHistoryChange(AccountServiceTest.java:119)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
